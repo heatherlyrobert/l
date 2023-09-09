@@ -1,39 +1,47 @@
-#*============================---(source-start)---============================*#
-
-#*---(specific variables)-------------*#
-PROG    = _ls
-
-#*---(standard variables)-------------*#
-COMP    = gcc -c -ansi -Wall -Wextra
-INC     = 
-LINK    = gcc 
-LIBS    = 
-LIBS_S  = 
-COPY    = cp -f
-CLEAN   = rm -f
-ECHO    = @echo
-
-#*---(make programs)------------------*#
-${PROG}            : ${PROG}.o
-	${LINK}  -o ${PROG}  ${PROG}.o ${LIBS}
-
-#*---(make components)----------------*#
-${PROG}.o      : ${PROG}.c
-	${COMP}  ${PROG}.c
-
-#*---(housecleaning)------------------*#
-clean              :
-	${ECHO}  cleaning out object, backup, and temp files
-	${CLEAN} *.o
-	${CLEAN} *~
-	${CLEAN} temp*
-
-bigclean           :
-	${CLEAN} .*.swp
-
-install            : ${PROG}
-	${ECHO}  installing in b_nvdo
-	${COPY}  ${PROG}  /home/dotsuu/b_nvdo/
+#================================[[ beg-code ]]================================#
 
 
-#*============================----(source-end)----============================*#
+
+#===(user defined)=========================================#
+# basename of executable, header, and all code files
+NAME_BASE  = _ls
+# additional standard and outside libraries
+LIB_STD    = 
+# all heatherly libraries used, debug versions whenever available
+LIB_MINE   = -lySTR_debug   -lySORT_debug
+# directory for production code, no trailing slash
+INST_DIR   = /usr/local/bin
+
+
+
+#===(optional)=============================================#
+# extra include directories required
+INC_MINE   = 
+# utilities generated, separate from main program
+NAME_UTIL  = 
+# libraries only for the utilities
+LIB_UTIL   = 
+
+
+
+#===(post-processing)======================================#
+# create a rule for...
+#install_prep       :
+#remove_prep        :
+
+
+
+#===(master template)======================================#
+include /usr/local/sbin/make_program
+
+
+
+#===(post-processing)======================================#
+# create a rule for...
+install_post       :
+
+remove_post        :
+
+
+
+#================================[[ end-code ]]================================#
