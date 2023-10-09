@@ -9,9 +9,9 @@ static char s_slink [100];
 static char s_owner [10];
 static char s_group [10];
 static char s_age;
-static char s_aged  [10];
+static char s_aged  [LEN_TERSE];
 static char s_unit;
-static char s_size  [10];
+static char s_size  [LEN_TERSE];
 static char s_dense;
 static char s_name  [LEN_PATH];
 static char s_recd  [150];
@@ -163,7 +163,9 @@ SHOW__type               (tSTAT s)
 char
 SHOW__age                 (tSTAT s)
 {
-   return ystrlage  (s.st_mtime, 'U', s_aged);
+   ystrlage  (s.st_mtime, 'U', s_aged);
+   if (my.c_term != 'y')   ystrldchg (s_aged, '·', ' ', LEN_TERSE);
+   return 0;
 }
 
 char
@@ -184,7 +186,8 @@ SHOW__size                (tSTAT s)
    if      (x_pct >  9) s_dense = x_full;
    else if (x_pct <= 0) s_dense = x_empty;
    else                 s_dense = x_pct + '0';
-   return ystrlsize (s.st_size, 'U', s_size);
+   ystrlsize (s.st_size, 'U', s_size);
+   if (my.c_term != 'y')   ystrldchg (s_size, '·', ' ', LEN_TERSE);
    /*---(complete)-----------------------*/
    return 0;
 }

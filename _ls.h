@@ -63,8 +63,8 @@
  */
 /*===[[ END DOC ]]------------------------------------------------------------*/
 
-#define     P_VERNUM    "2.0a"
-#define     P_VERTXT    "updated ySTR functions to ¶ystr¶ prefix"
+#define     P_VERNUM    "2.0b"
+#define     P_VERTXT    "fixed linux terminal checking to eliminate extended chars"
 
 
 /*===[[ HEADERS ]]============================================================*/
