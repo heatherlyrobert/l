@@ -27,16 +27,17 @@ PROG_version       (void)
 #else
    ystrlcpy (t, "[unknown    ]", 15);
 #endif
-   /*> snprintf (my.version, LEN_HUND, "%s   %s : %s", t, P_VERNUM, P_VERTXT);        <*/
+   snprintf (my.version, LEN_HUND, "%s   %s : %s", t, P_VERNUM, P_VERTXT);
    return my.version;
 }
 
 
 
+
 /*====================------------------------------------====================*/
-/*===----                       pre-initialization                     ----===*/
+/*===----                        debugging setup                       ----===*/
 /*====================------------------------------------====================*/
-static void      o___PREINIT_________________o (void) {;}
+static void      o___DEBUGGING__________o (void) {;}
 
 char       /*----: very first setup ------------------s-----------------------*/
 PROG__header            (void)
@@ -44,12 +45,12 @@ PROG__header            (void)
    /*---(header)----------------------*/
    DEBUG_PROG   yLOG_enter (__FUNCTION__);
    /*---(versioning)------------------*/
-   /*> DEBUG_PROG   yLOG_info     ("_ls"     , PROG_version    ());                   <*/
-   /*> DEBUG_PROG   yLOG_info     ("purpose" , P_PURPOSE);                            <*/
-   /*> DEBUG_PROG   yLOG_info     ("namesake", P_NAMESAKE);                           <*/
-   /*> DEBUG_PROG   yLOG_info     ("heritage", P_HERITAGE);                           <*/
-   /*> DEBUG_PROG   yLOG_info     ("imagery" , P_IMAGERY);                            <*/
-   /*> DEBUG_PROG   yLOG_note     ("custom core");                                    <*/
+   DEBUG_PROG   yLOG_info     ("_ls"     , PROG_version    ());
+   DEBUG_PROG   yLOG_info     ("purpose" , P_PURPOSE);
+   DEBUG_PROG   yLOG_info     ("namesake", P_NAMESAKE);
+   DEBUG_PROG   yLOG_info     ("heritage", P_HERITAGE);
+   DEBUG_PROG   yLOG_info     ("imagery" , P_IMAGERY);
+   DEBUG_PROG   yLOG_note     ("custom core");
    DEBUG_PROG   yLOG_info     ("yURG"    , yURG_version      ());
    DEBUG_PROG   yLOG_info     ("yLOG"    , yLOGS_version     ());
    DEBUG_PROG   yLOG_info     ("ySTR"    , ySTR_version      ());
@@ -59,7 +60,7 @@ PROG__header            (void)
 }
 
 char
-PROG_urgents            (int a_argc, char *a_argv [])
+PROG_debugging          (int a_argc, char *a_argv [])
 {
    /*---(locals)-----------+-----+-----+-*/
    char        rce         =  -10;
@@ -92,17 +93,25 @@ PROG_urgents            (int a_argc, char *a_argv [])
 }
 
 
+
+/*====================------------------------------------====================*/
+/*===----                      program startup                         ----===*/
+/*====================------------------------------------====================*/
+static void      o___STARTUP____________o (void) {;}
+
 char
 PROG__init              (int a_argc, char *a_argv[])
 {
    /*---(header)-------------------------*/
    DEBUG_PROG   yLOG_enter   (__FUNCTION__);
    /*---(configuration)-----*/
+   getcwd (my.c_path, LEN_PATH);
    my.c_term     = 'y';
-   my.c_titles   = '-';
+   my.m_exim     = '-';
+   my.m_titles   = '-';
+   my.m_detail   = LS_ONE;
    my.c_scope    = '-';
-   my.c_detail   = LS_SHORT;
-   my.c_sort     = '-';
+   my.c_sort     = LS_NAME;
    strcpy (my.c_regex, "");
    my.c_aged     = '-';
    my.c_size     = '-';
@@ -111,7 +120,6 @@ PROG__init              (int a_argc, char *a_argv[])
    my.c_lower    = 'y';
    my.c_dottop   = 'y';
    my.c_hids     = '-';
-   my.c_spaced   = '-';
    /*---(all reviewed)------*/
    my.a_entry    = 0;
    my.a_dirs     = 0;
@@ -142,45 +150,48 @@ PROG__args              (int a_argc, char *a_argv[])
    for (i = 1; i < a_argc; ++i) {
       a = a_argv [i];
       if (a [0] == '@')  continue;
+      /*---(environment)-----------------*/
       if      (strcmp (a, "--term"    ) == 0)     my.c_term     = 'y';
       else if (strcmp (a, "--console" ) == 0)     my.c_term     = '-';
-      else if (strcmp (a, "--all"     ) == 0)     my.c_scope    = 'a';
-      else if (strcmp (a, "--hidonly" ) == 0)     my.c_scope    = 'o';
-      else if (strcmp (a, "--one"     ) == 0)     my.c_detail   = LS_ONE;
-      else if (strcmp (a, "--short"   ) == 0)     my.c_detail   = LS_SHORT;
-      else if (strcmp (a, "--medium"  ) == 0)     my.c_detail   = LS_MEDIUM;
-      else if (strcmp (a, "--long"    ) == 0)     my.c_detail   = LS_LONG;
-      else if (strcmp (a, "--flip"    ) == 0)     my.c_detail   = LS_FLIP;
-      else if (strcmp (a, "--titles"  ) == 0)     my.c_titles = 'y';
-      else if (strcmp (a, "--proper"  ) == 0)     my.c_lower  = '-';
-      else if (strcmp (a, "--lower"   ) == 0)     my.c_lower  = 'y';
-      else if (strcmp (a, "--dottop"  ) == 0)     my.c_dottop = 'y';
-      else if (strcmp (a, "--dotmix"  ) == 0)     my.c_dottop = '-';
+      /*---(columns)---------------------*/
+      else if (strcmp (a, "--one"     ) == 0)     my.m_detail   = LS_ONE;
+      else if (strcmp (a, "--short"   ) == 0)     my.m_detail   = LS_SHORT;
+      else if (strcmp (a, "--medium"  ) == 0)     my.m_detail   = LS_MEDIUM;
+      else if (strcmp (a, "--long"    ) == 0)     my.m_detail   = LS_LONG;
+      else if (strcmp (a, "--full"    ) == 0)     my.m_detail   = LS_FULL;
+      /*---(sorting)---------------------*/
       else if (strcmp (a, "--by-name" ) == 0)     my.c_sort     = LS_NAME;
       else if (strcmp (a, "--by-size" ) == 0)     my.c_sort     = LS_SIZE;
       else if (strcmp (a, "--by-date" ) == 0)     my.c_sort     = LS_DATE;
-      else if (strcmp (a, "--waged"   ) == 0)     my.c_aged     = 'w';
-      else if (strcmp (a, "--caged"   ) == 0)     my.c_aged     = 'c';
-      else if (strcmp (a, "--wsize"   ) == 0)     my.c_size     = 'w';
-      else if (strcmp (a, "--csize"   ) == 0)     my.c_size     = 'c';
+      /*---(formatting)------------------*/
+      else if (strcmp (a, "--exim"    ) == 0)  {  my.m_exim     = 'y';  my.m_titles   = 'y'; }
+      else if (strcmp (a, "--titles"  ) == 0)     my.m_titles   = 'y';
+      /*---(tbd)-------------------------*/
+      else if (strcmp (a, "--all"     ) == 0)     my.c_scope    = 'a';
+      else if (strcmp (a, "--hidonly" ) == 0)     my.c_scope    = 'o';
+      else if (strcmp (a, "--proper"  ) == 0)     my.c_lower    = '-';
+      else if (strcmp (a, "--lower"   ) == 0)     my.c_lower    = 'y';
+      else if (strcmp (a, "--dottop"  ) == 0)     my.c_dottop   = 'y';
+      else if (strcmp (a, "--dotmix"  ) == 0)     my.c_dottop   = '-';
+      /*---(filtering)-------------------*/
       else if (strcmp (a, "--today"   ) == 0)     strcpy (my.c_ages , "smh···");
-      else if (strcmp (a, "--after"   ) == 0)     strcpy (my.c_ages , "···dmy");
+      else if (strcmp (a, "--after"   ) == 0)     strcpy (my.c_ages , "···doy");
       else if (strcmp (a, "--recent"  ) == 0)     strcpy (my.c_ages , "smhd··");
-      else if (strcmp (a, "--older"   ) == 0)     strcpy (my.c_ages , "····my");
+      else if (strcmp (a, "--older"   ) == 0)     strcpy (my.c_ages , "····oy");
       else if (strcmp (a, "--tiny"    ) == 0)     strcpy (my.c_sizes, "b····");
       else if (strcmp (a, "--smaller" ) == 0)     strcpy (my.c_sizes, "bk···");
       else if (strcmp (a, "--larger"  ) == 0)     strcpy (my.c_sizes, "·kmgt");
       else if (strcmp (a, "--large"   ) == 0)     strcpy (my.c_sizes, "··mgt");
       else if (strcmp (a, "--huge"    ) == 0)     strcpy (my.c_sizes, "···gt");
-      else if (strcmp (a, "--spaced"  ) == 0)     my.c_spaced   = 'y';    
+      /*---(done)------------------------*/
       else  {
          strncpy (my.c_regex, a, 100);
          printf ("my.c_regex  = %s\n", my.c_regex);
       }
    }
    /*> printf ("my.c_scope  = %c\n", my.c_scope);                                         <* 
-    *> printf ("my.c_detail = %c\n", my.c_detail);                                        <* 
-    *> printf ("my.c_titles = %c\n", my.c_titles);                                      <* 
+    *> printf ("my.m_detail = %c\n", my.m_detail);                                        <* 
+    *> printf ("my.m_titles = %c\n", my.m_titles);                                      <* 
     *> printf ("my.c_sort   = %c\n", my.c_sort);                                          <*/
    /*---(complete)-----------------------*/
    DEBUG_PROG  yLOG_exit  (__FUNCTION__);
@@ -244,6 +255,63 @@ PROG_startup            (int a_argc, char *a_argv [])
    /*---(complete)-----------------------*/
    DEBUG_PROG  yLOG_exit  (__FUNCTION__);
    yURG_stage_check (YURG_MID);
+   return rc;
+}
+
+
+
+/*====================------------------------------------====================*/
+/*===----                     program pseudo-main                      ----===*/
+/*====================------------------------------------====================*/
+static void      o___PSEUDO_____________o (void) {;}
+
+char
+PROG_pseudo             (int a_argc, char *a_argv [])
+{
+   /*---(locals)-----------+-----+-----+-*/
+   char        rce         =  -10;
+   char        rc          =    0;
+   /*---(header)-------------------------*/
+   DEBUG_HFIX  yLOG_enter   (__FUNCTION__);
+   /*---(startup)------------------------*/
+   rc = PROG_debugging (a_argc, a_argv);
+   DEBUG_HFIX  yLOG_value     ("debugging" , rc);
+   --rce;  if (rc < 0) {
+      DEBUG_HFIX    yLOG_exitr   (__FUNCTION__, rce);
+      return 'E';
+   }
+   rc = PROG_startup   (a_argc, a_argv);
+   DEBUG_HFIX  yLOG_value     ("startup"   , rc);
+   --rce;  if (rc < 0) {
+      DEBUG_HFIX    yLOG_exitr   (__FUNCTION__, rce);
+      return 'E';
+   }
+   /*---(set mute)-----------------------*/
+   yURG_all_mute ();
+   /*---(gather data)--------------------*/
+   rc = DATA_pull (".", '-', '-', '-', "", "");
+   DEBUG_HFIX    yLOG_value   ("data"      , rc);
+   --rce;  if (rc < 0) {
+      DEBUG_HFIX    yLOG_exitr   (__FUNCTION__, rce);
+      return 'E';
+   }
+   /*---(show data)----------------------*/
+   rc = SHOW_driver (my.c_path);
+   DEBUG_HFIX    yLOG_value   ("show"      , rc);
+   --rce;  if (rc < 0) {
+      DEBUG_HFIX    yLOG_exitr   (__FUNCTION__, rce);
+      return 'E';
+   }
+   /*---(shutdown)-----------------------*/
+   rc = PROG_shutdown  ();
+   DEBUG_HFIX    yLOG_value   ("shutdown"  , rc);
+   --rce;  if (rc < 0) {
+      DEBUG_HFIX    yLOG_exitr   (__FUNCTION__, rce);
+      return 'E';
+   }
+   DEBUG_HFIX  yLOG_char      ("rc"        , rc);
+   /*---(complete)-----------------------*/
+   DEBUG_HFIX  yLOG_exit    (__FUNCTION__);
    return rc;
 }
 

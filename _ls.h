@@ -63,8 +63,103 @@
  */
 /*===[[ END DOC ]]------------------------------------------------------------*/
 
-#define     P_VERNUM    "2.0b"
-#define     P_VERTXT    "fixed linux terminal checking to eliminate extended chars"
+
+
+
+/*===[[ GNU GENERAL PUBLIC LICENSE (GPL) ]]===================================*/
+/*´´·········1·········2·········3·········4·········5·········6·········7·········8  */
+
+#define  P_COPYRIGHT   \
+   "copyright (c) 2020 robert.s.heatherly at balsashrike at gmail dot com"
+
+#define  P_LICENSE     \
+   "the only place you could have gotten this code is my github, my website,¦"   \
+   "or illegal sharing. given that, you should be aware that this is GPL licensed."
+
+#define  P_COPYLEFT    \
+   "the GPL COPYLEFT REQUIREMENT means any modifications or derivative works¦"   \
+   "must be released under the same GPL license, i.e, must be free and open."
+
+#define  P_INCLUDE     \
+   "the GPL DOCUMENTATION REQUIREMENT means that you must include the original¦" \
+   "copyright notice and the full licence text with any resulting anything."
+
+#define  P_AS_IS       \
+   "the GPL NO WARRANTY CLAUSE means the software is provided without any¦"      \
+   "warranty and the author cannot be held liable for damages."
+
+#define  P_THEFT    \
+   "if you knowingly violate the spirit of these ideas, i suspect you might¦"    \
+   "find any number of freedom-minded hackers may take it quite personally ;)"
+
+/*´´·········1·········2·········3·········4·········5·········6·········7·········8  */
+/*===[[ GNU GENERAL PUBLIC LICENSE (GPL) ]]===================================*/
+
+
+
+/*===[[ HEADER ]]=============================================================*/
+/*                      ´·········1·········2·········3·········4·········5·········6·········7*/
+/*--------- 12345678901 ´123456789-123456789-123456789-123456789-123456789-123456789-123456789-*/
+/*········· ··········· ´·····························´········································*/
+#define     P_NAME      "_ls"      
+/*········· ··········· ´·····························´········································*/
+#define     P_FOCUS     ""
+#define     P_NICHE     ""
+#define     P_SUBJECT   "fullsome directory listing"
+#define     P_PURPOSE   "provide simplier, more specialized directory listing"
+/*········· ··········· ´·····························´········································*/
+#define     P_NAMESAKE  "helios-phaeton (radiant one)"
+#define     P_PRONOUNCE "hee·lee·ohs fay·tuhn"
+#define     P_HERITAGE  "the all-seeing titan god of the sun and clear sight"
+#define     P_BRIEFLY   "all-seeing sun god"
+#define     P_IMAGERY   "drives the sun across the sky in a chariot pulled by winged horses"
+#define     P_REASON    "helios looks down on earth"
+/*········· ··········· ´·····························´········································*/
+#define     P_ONELINE   P_NAMESAKE " " P_SUBJECT
+/*········· ··········· ´·····························´········································*/
+#define     P_HOMEDIR   "/home/system/l.directory_lister"
+#define     P_BASENAME  "l"
+#define     P_FULLPATH  "/usr/local/bin/_ls"
+#define     P_SUFFIX    "···"
+#define     P_CONTENT   "···"
+/*········· ··········· ´·····························´········································*/
+#define     P_SYSTEM    "gnu/linux   (powerful, ubiquitous, technical, and hackable)"
+#define     P_LANGUAGE  "ansi-c      (wicked, limitless, universal, and everlasting)"
+#define     P_COMPILER  "gcc 5.3.0"
+#define     P_CODESIZE  "small       (appoximately 1,000 slocl)"
+/*········· ··········· ´·····························´········································*/
+#define     P_DEPSTDC   "stdio,stdlib,string"
+#define     P_DEPPOSIX  "unistd,time,dirent,sys/stat"
+#define     P_DEPCORE   "yLOG,yURG,ySTR"
+#define     P_DEPVIKEY  "´"
+#define     P_DEPGRAPH  "´"
+#define     P_DEPOTHER  "ySORT"
+#define     P_DEPSOLO   ""
+/*········· ··········· ´·····························´········································*/
+#define     P_AUTHOR    "heatherlyrobert"
+#define     P_CREATED   "2020-04"
+/*········· ··········· ´·····························´········································*/
+#define     P_VERMAJOR  "2.-- production"
+#define     P_VERMINOR  "2.0- leveled-up ;)"                     
+#define     P_VERNUM    "2.0c"
+#define     P_VERTXT    "major rewrite to use yENV/helios to get huge set of data fast"
+/*········· ··········· ´·····························´········································*/
+#define     P_PRIORITY  "direct, simple, brief, vigorous, and lucid (h.w. fowler)"
+#define     P_PRINCIPAL "[grow a set] and build your wings on the way down (r. bradbury)"
+#define     P_REMINDER  "there are many better options, but i *own* every byte of this one"
+/*········· ··········· ´·····························´········································*/
+#define     P_HEADERS   P_FOCUS, P_NICHE, P_SUBJECT, P_PURPOSE, P_NAMESAKE, P_PRONOUNCE, P_HERITAGE, P_BRIEFLY, P_IMAGERY, P_REASON, P_ONELINE, P_HOMEDIR, P_BASENAME, P_FULLPATH, P_SUFFIX, P_CONTENT, P_SYSTEM, P_LANGUAGE, P_COMPILER, P_CODESIZE, P_DEPSTDC, P_DEPPOSIX, P_DEPCORE, P_DEPVIKEY, P_DEPOTHER, P_DEPGRAPH, P_DEPSOLO, P_AUTHOR, P_CREATED, P_VERMAJOR, P_VERMINOR, P_VERNUM, P_VERTXT
+/*········· ··········· ´·····························´········································*/
+/*--------- 12345678901 ´123456789-123456789-123456789-123456789-123456789-123456789-123456789-*/
+/*                      ´·········1·········2·········3·········4·········5·········6·········7*/
+/*===[[ HEADER END ]]=========================================================*/
+
+
+
+
+
+
+
 
 
 /*===[[ HEADERS ]]============================================================*/
@@ -75,10 +170,12 @@
 #include     <time.h>
 #include     <dirent.h>
 #include     <sys/stat.h>
+#include     <limits.h>
 
 #include     <yLOG.h>
 #include     <yURG.h>
 #include     <ySTR.h>
+#include     <yENV.h>
 
 #include     <ySORT.h>
 
@@ -93,8 +190,9 @@ typedef struct stat    tSTAT;
 
 typedef  struct cKEEP  tKEEP;
 struct cKEEP {
-   char        name           [LEN_PATH];
-   char        sort           [LEN_PATH];
+   int         k_len;
+   char        k_name         [LEN_HUND];
+   char        k_sort         [LEN_HUND];
 };
 
 
@@ -102,11 +200,19 @@ typedef struct cMY  tMY;
 struct cMY {
    /*---(overall)-----------*/
    char        version        [LEN_HUND];
-   /*---(configuration)-----*/
+   char        c_path         [LEN_PATH];
+   /*---(data config)-------*/
+   char        c_self;
+   char        c_hide;
+   char        c_temp;
+   char        c_white       [LEN_FULL];
+   char        c_black       [LEN_FULL];
+   /*---(show config)-------*/
    char        c_term;
-   char        c_titles;
+   char        m_exim;
+   char        m_titles;
+   char        m_detail;
    char        c_scope;
-   char        c_detail;
    char        c_sort;
    char        c_regex        [LEN_HUND];
    char        c_aged;
@@ -116,10 +222,6 @@ struct cMY {
    char        c_lower;
    char        c_dottop;
    char        c_hids;
-   char        c_spaced;
-   /*---(findings)----------*/
-   char        nentry;
-   tENTRY    **entries;
    /*---(all reviewed)------*/
    int         a_entry;
    int         a_dirs;
@@ -141,28 +243,44 @@ extern tMY  my;
 #define     LS_SHORT    's'
 #define     LS_MEDIUM   'm'
 #define     LS_LONG     'l'
-#define     LS_FLIP     'f'
+#define     LS_FULL     'f'
 
 #define     LS_NAME     'n'
 #define     LS_DATE     'd'
 #define     LS_SIZE     's'
 
 
-/*345678901-12345678901-12345678901-12345678901-12345678901-12345678901-123456*/
+/*===[[ _ls_prog.c ]]=========================================================*/
+/*········´ ´·············support·´ ´·········································*/
 char*       PROG_version            (void);
+/*········´ ´···········debugging·´ ´·········································*/
 char        PROG__header            (void);
-char        PROG_urgents            (int a_argc, char *a_argv []);
+char        PROG_debugging          (int a_argc, char *a_argv []);
+/*········´ ´·············startup·´ ´·········································*/
 char        PROG__init              (int a_argc, char *a_argv[]);
 char        PROG__args              (int a_argc, char *a_argv[]);
 char        PROG_startup            (int a_argc, char *a_argv[]);
+/*········´ ´··············driver·´ ´·········································*/
+char        PROG_pseudo             (int a_argc, char *a_argv []);
+/*········´ ´············shutdown·´ ´·········································*/
 char        PROG__end               (void);
 char        PROG_shutdown           (void);
+/*········´ ´················DONE·´ ´·········································*/
 
 
-char        DATA_driver             (char a_path [LEN_PATH]);
+/*===[[ _ls_prog.c ]]=========================================================*/
+/*········´ ´·············program·´ ´·········································*/
+char        DATA_init               (void);
+/*········´ ´················pull·´ ´·········································*/
+char        DATA__handler           (int a_read, int a_accept, int a_len, char a_name [LEN_HUND]);
+char        DATA_pull               (char a_path [LEN_PATH], char c_self, char c_hide, char c_temp, char c_white [LEN_FULL], char c_black [LEN_FULL]);
+/*········´ ´················DONE·´ ´·········································*/
 
 
-char        SHOW__titles            (void);
-char        SHOW__totals            (void);
-char        SHOW__perms             (tSTAT s, char a_detail, char a_perms [10]);
+char        SHOW__entry             (int c, char a_path [LEN_PATH], int a_len, char a_name [LEN_HUND]);
+char        SHOW_driver             (char a_path [LEN_PATH]);
+
+/*> char        SHOW__titles            (void);                                       <*/
+/*> char        SHOW__totals            (void);                                       <*/
+/*> char        SHOW__perms             (tSTAT s, char a_detail, char a_perms [10]);   <*/
 
