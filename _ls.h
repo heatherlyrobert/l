@@ -1,3 +1,43 @@
+/*===[[ HEADER GUARD ]]=======================================================*/
+/*········´ ´···············guard·´ ´·········································*/
+#ifndef     ls_guard   
+#define     ls_guard                loaded
+/*········´ ´·····················´ ´·········································*/
+
+
+
+/*===[[ BEG GNU GENERAL PUBLIC LICENSE (GPL) WARNING ]]=======================*/
+/*´´·········1·········2·········3·········4·········5·········6·········7·········8  */
+
+#define  P_COPYRIGHT   \
+   "copyright (c) 2026 robert.s.heatherly at balsashrike at gmail dot com"
+
+#define  P_LICENSE     \
+   "the only place you could have gotten this code is my github, my website,¦"   \
+   "or illegal sharing. given that, you should be aware that this is GPL licensed."
+
+#define  P_COPYLEFT    \
+   "the GPL COPYLEFT REQUIREMENT means any modifications or derivative works¦"   \
+   "must be released under the same GPL license, i.e, must be free and open."
+
+#define  P_INCLUDE     \
+   "the GPL DOCUMENTATION REQUIREMENT means that you must include the original¦" \
+   "copyright notice and the full licence text with any resulting anything."
+
+#define  P_AS_IS       \
+   "the GPL NO WARRANTY CLAUSE means the software is provided without any¦"      \
+   "warranty and the author cannot be held liable for damages."
+
+#define  P_THEFT    \
+   "if you knowingly violate the spirit of these ideas, i suspect you might¦"    \
+   "find any number of freedom-minded hackers may take it quite personally ;)"
+
+/*´´·········1·········2·········3·········4·········5·········6·········7·········8  */
+/*===[[ END GNU GENERAL PUBLIC LICENSE (GPL) WARNING ]]=======================*/
+
+
+
+
 /*============================---(source-start)---============================*/
 
 /*===[[ START HDOC ]]---------------------------------------------------------*/
@@ -130,7 +170,7 @@
 /*········· ··········· ´·····························´········································*/
 #define     P_DEPSTDC   "stdio,stdlib,string"
 #define     P_DEPPOSIX  "unistd,time,dirent,sys/stat"
-#define     P_DEPCORE   "yLOG,yURG,ySTR"
+#define     P_DEPCORE   "yLOG,yURG,ySTR,yCONV"
 #define     P_DEPVIKEY  "´"
 #define     P_DEPGRAPH  "´"
 #define     P_DEPOTHER  "ySORT"
@@ -141,8 +181,8 @@
 /*········· ··········· ´·····························´········································*/
 #define     P_VERMAJOR  "2.-- production"
 #define     P_VERMINOR  "2.0- leveled-up ;)"                     
-#define     P_VERNUM    "2.0c"
-#define     P_VERTXT    "major rewrite to use yENV/helios to get huge set of data fast"
+#define     P_VERNUM    "2.0d"
+#define     P_VERTXT    "updated for ySTR to yCONV function migration"
 /*········· ··········· ´·····························´········································*/
 #define     P_PRIORITY  "direct, simple, brief, vigorous, and lucid (h.w. fowler)"
 #define     P_PRINCIPAL "[grow a set] and build your wings on the way down (r. bradbury)"
@@ -176,6 +216,7 @@
 #include     <yURG.h>
 #include     <ySTR.h>
 #include     <yENV.h>
+#include     <yCONV.h>
 
 #include     <ySORT.h>
 
@@ -284,3 +325,5 @@ char        SHOW_driver             (char a_path [LEN_PATH]);
 /*> char        SHOW__totals            (void);                                       <*/
 /*> char        SHOW__perms             (tSTAT s, char a_detail, char a_perms [10]);   <*/
 
+
+#endif

@@ -374,7 +374,7 @@ SHOW__entry             (int c, char a_path [LEN_PATH], int a_len, char a_name [
    char        x_used      [LEN_TERSE] = "";
    char        x_large     =  '-';
    char        x_size      [LEN_TERSE] = "";
-   int         x_pct       =    0;
+   char        x_pct       =    0;
    char        x_dense     =  '-';
    char        x_tmajor    [LEN_SHORT] = "-";
    char        x_tminor    [LEN_SHORT] = "-";
@@ -410,8 +410,10 @@ SHOW__entry             (int c, char a_path [LEN_PATH], int a_len, char a_name [
       x_ltype = yENV_detail (x_link, NULL, &x_uid, x_owner, &x_gid, x_group, &x_prm, x_perms, x_pdisp, NULL, NULL, &x_epoch, NULL, NULL, NULL, NULL, NULL, NULL);
    }
    /*---(human-readable)-----------------*/
-   ystrlage  (x_epoch, 'n', x_aged, &x_recent);
-   ystrlsize (x_bytes, 'n', x_used, &x_large, x_alloc, x_size, &x_pct, &x_dense);
+   rc = yconv_age (x_epoch, 'n', x_aged, &x_recent);
+   DEBUG_DATA   yLOG_value   ("age"       , rc);
+   rc = yconv_size_full (x_bytes, 'n', x_used, &x_large, x_alloc, x_size, &x_pct, &x_dense);
+   DEBUG_DATA   yLOG_value   ("size"      , rc);
    /*---(display))-----------------------*/
    if (x_major >= 0)  sprintf (x_tmajor, "%3d");
    if (x_minor >= 0)  sprintf (x_tminor, "%3d");
